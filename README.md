@@ -2,14 +2,20 @@
 
 Quelle für https://games.naerdev.ch — der Index aller Browser-Spiele.
 
-Eine Datei, kein Build-Schritt. Das Cloudflare-Pages-Projekt `games-hub` holt beim Build `index.html` aus diesem Repo:
+Eine Seite, kein Framework: `index.html` und `base.css` liegen hier. Die Screenshots
+(`shots/*.webp`) werden beim Build aus dem aktuell ausgelieferten Deployment übernommen,
+weil sie zu groß für dieses Repo sind.
+
+Das Cloudflare-Pages-Projekt `games-hub` baut beim Build in `out/`:
 
 ```
-mkdir -p out && curl -fsSL https://raw.githubusercontent.com/NandoErniDev/games/main/index.html -o out/index.html
+mkdir -p out/shots && curl -fsSL https://raw.githubusercontent.com/NandoErniDev/games/main/index.html -o out/index.html && curl -fsSL https://raw.githubusercontent.com/NandoErniDev/games/main/base.css -o out/base.css && for s in velocity nightshift crosscut echo orbit drift afterlight hyperdrift ai-games apexgp neon-swarm; do curl -fsSL "https://games-hub-9xg.pages.dev/shots/$s.webp" -o "out/shots/$s.webp"; done
 ```
 
-Output-Verzeichnis: `out`. Nach einem Push auf `main` genügt ein neues Deployment im Pages-Projekt.
+Output-Verzeichnis: `out`. Nach einem Push auf `main` genügt ein neues Deployment im
+Pages-Projekt (`games-hub`).
 
 ## Spiele
 
-NEON SWARM, VELOCITY, NIGHTSHIFT, CROSSCUT, ECHO, ORBIT, DRIFT, AFTERLIGHT, HYPERDRIFT, APEX RUSH, AI-GAMES.
+VELOCITY, NIGHTSHIFT, CROSSCUT, ECHO, ORBIT, DRIFT, AFTERLIGHT, HYPERDRIFT, AI-GAMES,
+APEX GP, NEON SWARM.
